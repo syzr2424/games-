@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#12091f" />
+  <meta name="description" content="منصة ألعاب جلسات وترندات بالبطاقات التفاعلية تعمل مباشرة في المتصفح وبدون إنترنت." />
+  <title>أوراق الجلسة | منصة ألعاب البطاقات</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="royal-theme">
+  <!-- شريط إشعار تثبيت التطبيق (PWA) -->
+  <div id="install-banner" class="install-banner hidden" role="region" aria-label="تثبيت التطبيق">
+    <div class="install-banner-content">
+      <img src="icon.png" alt="شعار التطبيق" class="install-icon" />
+      <div class="install-text">
+        <strong>ثبّت تطبيق أوراق الجلسة</strong>
+        <span>العب بدون إنترنت وارجع له في أي وقت</span>
+      </div>
+    </div>
+    <div class="install-actions">
+      <button id="install-btn" type="button" class="btn btn-gold btn-sm">تثبيت</button>
+      <button id="install-dismiss-btn" type="button" class="btn-icon" aria-label="إغلاق إشعار التثبيت">✕</button>
+    </div>
+  </div>
+
+  <!-- ترويسة المنصة -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.png" alt="أوراق الجلسة" class="brand-logo" />
+      <div class="brand-titles">
+        <h1>أوراق الجلسة</h1>
+        <p>ألعاب ترند وبطاقات تفاعلية لجوال واحد</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="sound-toggle-btn" type="button" class="btn-icon" aria-pressed="true" title="الصوت">🔊</button>
+      <button id="home-btn" type="button" class="btn btn-ghost hidden">الرئيسية</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الشاشة الرئيسية: الفئات وقائمة الألعاب -->
+    <section id="hub-view" class="view active" aria-label="قائمة الألعاب">
+      <div class="hero-card">
+        <div class="hero-badge">ترند الجلسات • بدون قاعدة بيانات</div>
+        <h2>اسحب الورقة، موّه على رفاقك، واقلب الجولة</h2>
+        <p>كل الألعاب تعمل على جوال واحد ببطاقات تفاعلية وحزم عربية ويمنية متجددة.</p>
+      </div>
+
+      <div id="category-filters" class="chips-row" role="tablist" aria-label="تصنيف الألعاب">
+        <button type="button" class="chip active" data-category="all">الكل</button>
+        <button type="button" class="chip" data-category="deception">خداع وتصويت</button>
+        <button type="button" class="chip" data-category="party">مواقف وأوراق</button>
+        <button type="button" class="chip" data-category="speed">سرعة وضغط</button>
+      </div>
+
+      <div id="games-grid" class="games-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- شاشة اللعبة النشطة -->
+    <section id="game-view" class="view" aria-label="شاشة اللعب">
+      <div class="game-header">
+        <div>
+          <span id="active-game-badge" class="mini-badge">لعبة</span>
+          <h2 id="active-game-title">اسم اللعبة</h2>
+        </div>
+        <div class="game-header-actions">
+          <button id="rules-btn" type="button" class="btn-icon" aria-label="كيف تلعب" title="كيف تلعب؟">؟</button>
+          <button id="share-btn" type="button" class="btn btn-gold btn-sm">مشاركة</button>
+        </div>
+      </div>
+
+      <div id="game-stage" class="game-stage" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- نافذة دليل اللعب السريع (How to Play) -->
+  <div id="rules-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-backdrop" data-close-modal="rules-modal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="rules-title">كيف تلعب؟</h3>
+        <button type="button" class="btn-icon" data-close-modal="rules-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="rules-body" class="modal-body"></div>
+      <label class="checkbox-row">
+        <input id="skip-rules-checkbox" type="checkbox" />
+        <span>عدم إظهار هذا الشرح تلقائياً لهذه اللعبة مرة أخرى</span>
+      </label>
+      <button id="start-after-rules-btn" type="button" class="btn btn-gold btn-block">فهمت، ابدأ اللعب</button>
+    </div>
+  </div>
+
+  <!-- نافذة توجيه التثبيت لآيفون (Safari) -->
+  <div id="ios-install-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ios-title">
+    <div class="modal-backdrop" data-close-modal="ios-install-modal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="ios-title">تثبيت على آيفون</h3>
+        <button type="button" class="btn-icon" data-close-modal="ios-install-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="steps-list">
+          <li>اضغط على زر <strong>المشاركة (Share)</strong> في شريط سفاري.</li>
+          <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+          <li>اضغط <strong>إضافة</strong> ليظهر التطبيق بأيقونته ويعمل بدون إنترنت.</li>
+        </ol>
+      </div>
+      <button type="button" class="btn btn-gold btn-block" data-close-modal="ios-install-modal">تم</button>
+    </div>
+  </div>
+
+  <!-- إشعار عائم (Toast) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="games.js" defer></script>
+</body>
+</html>
